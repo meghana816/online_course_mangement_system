@@ -1,0 +1,26 @@
+{% extends 'courses/base.html' %}
+{% block title %}{{ instructor.name }} - OCMS{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <h2>{{ instructor.name }}</h2>
+    <div class="d-flex gap-2">
+        <a href="{% url 'instructor-edit' instructor.pk %}" class="btn btn-outline-secondary">Edit</a>
+        <a href="{% url 'instructor-delete' instructor.pk %}" class="btn btn-outline-danger">Delete</a>
+    </div>
+</div>
+<div class="card p-3">
+    <p><strong>Email:</strong> {{ instructor.email }}</p>
+    <p><strong>Department:</strong> {{ instructor.department|default:"—" }}</p>
+    <p>{{ instructor.bio|default:"No bio provided." }}</p>
+    <hr>
+    <h5>Courses Taught</h5>
+    <ul>
+        {% for c in instructor.courses.all %}
+            <li><a href="{% url 'course-detail' c.pk %}">{{ c.title }}</a></li>
+        {% empty %}
+            <li class="text-muted">No courses assigned.</li>
+        {% endfor %}
+    </ul>
+</div>
+<a href="{% url 'instructor-list' %}" class="btn btn-link mt-3">&larr; Back to instructors</a>
+{% endblock %}

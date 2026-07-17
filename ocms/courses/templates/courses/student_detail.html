@@ -1,0 +1,26 @@
+{% extends 'courses/base.html' %}
+{% block title %}{{ student.name }} - OCMS{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <h2>{{ student.name }}</h2>
+    <div class="d-flex gap-2">
+        <a href="{% url 'student-edit' student.pk %}" class="btn btn-outline-secondary">Edit</a>
+        <a href="{% url 'student-delete' student.pk %}" class="btn btn-outline-danger">Delete</a>
+    </div>
+</div>
+<div class="card p-3">
+    <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Joined:</strong> {{ student.date_joined }}</p>
+    <hr>
+    <h5>Enrollments</h5>
+    <ul>
+        {% for e in student.enrollments.all %}
+            <li>{{ e.course }} &mdash; {{ e.get_status_display }}{% if e.grade %} ({{ e.grade }}){% endif %}</li>
+        {% empty %}
+            <li class="text-muted">Not enrolled in any courses.</li>
+        {% endfor %}
+    </ul>
+</div>
+<a href="{% url 'student-list' %}" class="btn btn-link mt-3">&larr; Back to students</a>
+{% endblock %}

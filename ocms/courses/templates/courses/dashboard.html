@@ -1,0 +1,53 @@
+{% extends 'courses/base.html' %}
+{% block title %}Dashboard - OCMS{% endblock %}
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Courses</div>
+            <div class="fs-2 fw-bold">{{ course_count }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Instructors</div>
+            <div class="fs-2 fw-bold">{{ instructor_count }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Students</div>
+            <div class="fs-2 fw-bold">{{ student_count }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Enrollments</div>
+            <div class="fs-2 fw-bold">{{ enrollment_count }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3">
+    <h5>Recently Added Courses</h5>
+    {% if recent_courses %}
+    <table class="table table-sm mt-2">
+        <thead><tr><th>Code</th><th>Title</th><th>Instructor</th><th>Level</th></tr></thead>
+        <tbody>
+        {% for c in recent_courses %}
+            <tr>
+                <td><a href="{% url 'course-detail' c.pk %}">{{ c.code }}</a></td>
+                <td>{{ c.title }}</td>
+                <td>{{ c.instructor|default:"—" }}</td>
+                <td>{{ c.get_level_display }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="text-muted">No courses yet. <a href="{% url 'course-add' %}">Add one</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}

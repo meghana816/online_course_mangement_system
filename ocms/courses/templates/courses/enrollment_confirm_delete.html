@@ -1,0 +1,13 @@
+{% extends 'courses/base.html' %}
+{% block title %}Delete Enrollment - OCMS{% endblock %}
+{% block content %}
+<h2 class="mb-4">Delete Enrollment</h2>
+<div class="card p-4" style="max-width: 600px;">
+    <p>Are you sure you want to delete the enrollment for <strong>{{ object.student }}</strong> in <strong>{{ object.course }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'enrollment-list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
